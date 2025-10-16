@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAVEZ HIGH SCHOOL QR GEN</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; transition: .25s ease; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("https://i.postimg.cc/Dwhgpr8c/Chat-GPT-Image-Oct-15-2025-09-44-08-PM.png") center/cover no-repeat;
+    overflow: hidden;
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #fff;
+  }
+
+  .container {
+    position: relative;
+    width: 400px;
+    padding: 25px 30px 50px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 40px rgba(255,255,255,0.1);
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  h2 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.25);
+  }
+
+  input[type=text] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    outline: none;
+    margin: 8px 0;
+  }
+
+  input::placeholder { color: rgba(255,255,255,0.4); }
+
+  .file-wrap { position: relative; margin: 10px 0; }
+  #logoInput { display: none; }
+
+  .upload-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    color: #fff;
+    font-weight: 500;
+    transition: all .3s ease;
+  }
+  .upload-label:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.02);
+  }
+
+  #logo-preview {
+    margin-top: 8px;
+    max-height: 60px;
+    display: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.9);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  }
+  button:hover {
+    background: #fff;
+    box-shadow: 0 0 30px rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  #qrcode {
+    margin-top: 20px;
+    position: relative;
+    display: inline-block;
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%,100% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.3)); }
+    50% { filter: drop-shadow(0 0 25px rgba(255,255,255,0.6)); }
+  }
+
+  .color-panel {
+    position: absolute;
+    right: -200px;
+    top: 0;
+    width: 180px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px;
+    transition: right .4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(15px);
+  }
+  .color-panel.open { right: -10px; }
+
+  #qrColor {
+    width: 100%;
+    height: 80px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    appearance: none;
+    background: none;
+  }
+
+  #chooseColorBtn {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  #chooseColorBtn:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* Footer credit */
+  .credit {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    opacity: 0.7;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.5px;
+  }
+  .credit:hover {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+  }
+
+  @media (max-width: 500px) {
+    .container { width: 90%; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="glassCard">
+  <h2>CHAVEZ HIGH SCHOOL QR GEN</h2>
+  <input id="qrText" type="text" placeholder="Enter text or URL">
+  
+  <div class="file-wrap">
+    <label class="upload-label" for="logoInput">📁 Upload Logo</label>
+    <input type="file" id="logoInput" accept="image/*">
+  </div>
+
+  <img id="logo-preview" alt="Logo preview">
+  <div id="qrcode"></div>
+
+  <button id="downloadBtn" style="display:none;">Download QR</button>
+  <button id="chooseColorBtn">🎨 Choose Color</button>
+
+  <!-- ✅ Added credit footer -->
+  <div class="credit">MADE BY KHOA TRAN THE ASIAN BOI</div>
+</div>
+
+<div class="color-panel" id="colorPanel">
+  <h4>QR Code Color</h4>
+  <input id="qrColor" type="color" value="#000000">
+</div>
+
+<script>
+let logoSrc = "";
+const textInput = document.getElementById("qrText");
+const colorInput = document.getElementById("qrColor");
+const logoInput = document.getElementById("logoInput");
+
+textInput.addEventListener("input", generateQR);
+colorInput.addEventListener("input", generateQR);
+logoInput.addEventListener("change", handleLogo);
+
+function handleLogo(e){
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      logoSrc = ev.target.result;
+      const preview = document.getElementById("logo-preview");
+      preview.src = logoSrc;
+      preview.style.display = "block";
+      generateQR();
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function generateQR(){
+  const container = document.getElementById("qrcode");
+  container.innerHTML = "";
+  const text = textInput.value.trim() || "https://chavezhs.houstonisd.org";
+  const color = colorInput.value;
+  const size = 250;
+
+  const qr = new QRCode(container, {
+    text,
+    width: size,
+    height: size,
+    colorDark: color,
+    colorLight: "rgba(255,255,255,0.95)",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  setTimeout(()=>{
+    const qrImg = container.querySelector("img") || container.querySelector("canvas");
+    if(!qrImg) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(qrImg,0,0,size,size);
+
+    const hole = size*0.32;
+    const x = (size - hole)/2;
+    const y = (size - hole)/2;
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.fillRect(x, y, hole, hole);
+
+    if(logoSrc){
+      const logoImg = new Image();
+      logoImg.src = logoSrc;
+      logoImg.onload = ()=>{
+        ctx.shadowColor = "rgba(0,0,0,0.2)";
+        ctx.shadowBlur = 10;
+        const padding = hole * 0.05;
+        const Lsize = hole - padding*2;
+        ctx.drawImage(logoImg, x+padding, y+padding, Lsize, Lsize);
+        finalize(canvas);
+      };
+    } else finalize(canvas);
+  }, 200);
+}
+
+function finalize(canvas){
+  const container = document.getElementById("qrcode");
+  const finalImg = new Image();
+  finalImg.src = canvas.toDataURL("image/png");
+  container.innerHTML = "";
+  container.appendChild(finalImg);
+  document.getElementById("downloadBtn").style.display = "block";
+}
+
+document.getElementById("downloadBtn").addEventListener("click", ()=>{
+  const img = document.querySelector("#qrcode img");
+  if(!img) return;
+  const link = document.createElement("a");
+  link.href = img.src;
+  link.download = "CHAVEZ_HS_QR.png";
+  link.click();
+});
+
+const colorPanel = document.getElementById("colorPanel");
+document.getElementById("chooseColorBtn").addEventListener("click", ()=>{
+  colorPanel.classList.toggle("open");
+});
+
+const container = document.querySelector(".container");
+document.addEventListener("mousemove", e=>{
+  const x = (window.innerWidth/2 - e.clientX)/50;
+  const y = (window.innerHeight/2 - e.clientY)/50;
+  gsap.to(container, {rotateY:x, rotateX:y, duration:0.6, ease:"power2.out"});
+});
+
+generateQR();
+</script>
+</body>
+</html>
